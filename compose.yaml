@@ -1,0 +1,27 @@
+# One container and one volume. Put your reverse proxy in front of 127.0.0.1:4400,
+# or see compose.proxy.yaml to join an existing Docker network instead.
+services:
+  longroad:
+    build: .
+    image: longroad:latest
+    container_name: longroad
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:4400:4400"
+    environment:
+      LONGROAD_ADMIN_EMAIL: ${LONGROAD_ADMIN_EMAIL:?set in .env}
+      LONGROAD_ADMIN_PASSWORD: ${LONGROAD_ADMIN_PASSWORD:?set in .env}
+      LONGROAD_SECRET: ${LONGROAD_SECRET:-}
+      LONGROAD_PROXY_SECRET: ${LONGROAD_PROXY_SECRET:-}
+      LONGROAD_PUBLIC_URL: ${LONGROAD_PUBLIC_URL:-}
+      LONGROAD_API_TOKEN: ${LONGROAD_API_TOKEN:-}
+      SMTP_URL: ${SMTP_URL:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+      LONGROAD_REPORT_WEBHOOK: ${LONGROAD_REPORT_WEBHOOK:-}
+    volumes:
+      - longroad-data:/data
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  longroad-data:

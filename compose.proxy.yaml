@@ -1,0 +1,14 @@
+# Run alongside site containers behind a shared reverse proxy, with no host port:
+#   docker compose -f compose.yaml -f compose.proxy.yaml up -d
+services:
+  longroad:
+    ports: !reset []
+    expose:
+      - "4400"
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    name: ${PROXY_NETWORK:-web_edge}
+    external: true

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Longroad">
+  <linearGradient id="sky" x2="0" y2="100%">
+    <stop stop-color="#059669"/>
+    <stop offset="1" stop-color="#047857"/>
+  </linearGradient>
+  <rect width="64" height="64" rx="14" fill="url(#sky)"/>
+  <circle cx="43" cy="15" r="6" fill="#fcd34d"/>
+  <path fill="#fff" d="M10 64C12 42 46 43 46 35C46 29 16 32 16 23C16 17 25 14 34 14C27 16 23 19 23 22C23 27 56 23 56 35C56 47 33 49 32 64Z"/>
+  <path fill="#047857" d="M19 64Q20 59 24 55L27 55Q24 59 23 64ZM29 51Q32 49 36 47L38 47Q34 49 32 51Z"/>
+</svg>

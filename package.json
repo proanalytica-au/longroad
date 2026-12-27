@@ -1,0 +1,21 @@
+{
+  "name": "longroad-monorepo",
+  "private": true,
+  "type": "module",
+  "workspaces": ["packages/*", "apps/*", "examples/*"],
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "build:packages": "npm run build -w @longroad/core -w @longroad/next",
+    "build": "npm run build:packages && npm run build -w @longroad/server -w @longroad/example-next-site",
+    "dev": "npm run build:packages && npm run dev -w @longroad/server",
+    "dev:example": "npm run dev -w @longroad/example-next-site",
+    "test": "vitest run",
+    "typecheck": "npm run build:packages && npm run typecheck -w @longroad/server -w @longroad/example-next-site",
+    "seed": "node apps/server/scripts/seed-demo.ts"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.0",
+    "@types/node": "^24.0.0"
+  }
+}

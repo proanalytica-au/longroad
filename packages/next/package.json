@@ -1,0 +1,18 @@
+{
+  "name": "@longroad/next",
+  "version": "0.1.0",
+  "description": "Next.js components for the Longroad ad server: batched zones, rotation, tracking and a first-party proxy.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    "./proxy": { "types": "./dist/proxy.d.ts", "default": "./dist/proxy.js" },
+    "./client": { "types": "./dist/client.d.ts", "default": "./dist/client.js" }
+  },
+  "files": ["dist"],
+  "scripts": { "build": "tsc -p tsconfig.json" },
+  "peerDependencies": { "next": ">=14", "react": ">=18" },
+  "devDependencies": { "@types/react": "^19.0.0", "next": "^16.0.0", "react": "^19.0.0" }
+}
