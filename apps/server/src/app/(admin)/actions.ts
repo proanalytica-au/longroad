@@ -3,6 +3,7 @@
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { randomBytes } from 'node:crypto';
+import { syncTraffic } from '@/lib/cloudflare';
 import { cloneCampaign, find, remove, save } from '@/lib/crud';
 import { get, run } from '@/lib/db';
 import { fromForm } from '@/lib/forms';
@@ -88,6 +89,13 @@ export async function removePlacement(id: number) {
   if (!placement) return;
   remove('placements', id);
   revalidatePath(`/campaigns/${placement.campaign_id}`);
+}
+
+/** Failures are stored per network and shown beside its figures. */
+export async function refreshTraffic() {
+  await requireAdmin();
+  await syncTraffic();
+  revalidatePath('/');
 }
 
 export async function resetReportLink(advertiserId: number) {

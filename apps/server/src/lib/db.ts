@@ -36,6 +36,10 @@ CREATE TABLE IF NOT EXISTS static_choices (zone_id INTEGER, seed TEXT, pos INTEG
 CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY, email TEXT UNIQUE NOT NULL, password TEXT NOT NULL, role TEXT NOT NULL DEFAULT 'admin', created_at TEXT);
 CREATE TABLE IF NOT EXISTS api_tokens (id INTEGER PRIMARY KEY, name TEXT NOT NULL, hash TEXT UNIQUE NOT NULL, role TEXT NOT NULL DEFAULT 'admin', created_at TEXT, last_used_at TEXT);
 CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT);
+CREATE TABLE IF NOT EXISTS site_traffic (
+  network_id INTEGER, day TEXT, source TEXT, page_views INTEGER NOT NULL, visits INTEGER NOT NULL,
+  countries TEXT, devices TEXT, fetched_at TEXT, PRIMARY KEY (network_id, day, source)
+) WITHOUT ROWID;
 `;
 
 function migrate(db: DatabaseSync) {

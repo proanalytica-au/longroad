@@ -17,7 +17,10 @@ export default async function Reports({ searchParams }: { searchParams: Promise<
     <>
       <header className="page">
         <h1>Reports</h1>
-        <a href={`/reports/export?${new URLSearchParams({ ...query, group })}`}>Download CSV</a>
+        <span>
+          <a href={`/reports/pdf?${new URLSearchParams({ ...query, group })}`}>Download PDF</a> ·{' '}
+          <a href={`/reports/export?${new URLSearchParams({ ...query, group })}`}>Download CSV</a>
+        </span>
       </header>
       <form className="row card noprint">
         <label>From<input type="date" name="from" defaultValue={filter.from} /></label>

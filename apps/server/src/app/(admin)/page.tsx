@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { DailyChart, ReportTable, Stats } from '@/components/report-view';
+import { SiteTraffic } from '@/components/site-traffic';
 import { daily, dateRange, report, totals } from '@/lib/reports';
 import { needsAttention } from '@/lib/status';
 
@@ -14,6 +15,7 @@ export default function Overview() {
       </header>
       <Stats totals={totals(range)} />
       <div className="card"><DailyChart rows={daily(range)} title="Views per day" /></div>
+      <SiteTraffic />
       <h2>Needs attention</h2>
       {attention.length ? (
         <ul>

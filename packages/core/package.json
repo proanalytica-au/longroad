@@ -1,6 +1,6 @@
 {
   "name": "@longroad/core",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Ad decision engine for Longroad: rotation, weighting, pacing and targeting with no I/O.",
   "license": "MIT",
   "type": "module",

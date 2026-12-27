@@ -1,6 +1,7 @@
 import { localTime, zonedToUtc } from '@longroad/core';
 import nodemailer from 'nodemailer';
 import { all, run } from './db';
+import { reportPdf } from './pdf';
 import { dateRange, totals } from './reports';
 
 /** 7am on the next Monday, or on the first of next month, in the network's time zone. */
@@ -16,6 +17,8 @@ export interface Message {
   to: string[];
   subject: string;
   text: string;
+  /** Base64, so the same message works for email and for the webhook. */
+  attachments?: { filename: string; contentType: string; content: string }[];
 }
 
 async function deliver(message: Message) {
@@ -29,7 +32,10 @@ async function deliver(message: Message) {
     });
     if (!response.ok) throw new Error(`Webhook answered ${response.status}`);
   }
-  if (SMTP_URL) await nodemailer.createTransport(SMTP_URL).sendMail({ from: SMTP_FROM, ...message });
+  if (SMTP_URL) {
+    const attachments = message.attachments?.map((a) => ({ ...a, encoding: 'base64' }));
+    await nodemailer.createTransport(SMTP_URL).sendMail({ from: SMTP_FROM, ...message, attachments });
+  }
 }
 
 /** Send every report that is due. Safe to call as often as you like. */
@@ -53,7 +59,9 @@ export async function runDueReports(baseUrl: string, now = Date.now(), send = de
     const range = dateRange(schedule.frequency === 'weekly' ? 7 : 30, schedule.timezone, now - 86_400_000);
     const t = totals({ ...range, advertiser: schedule.advertiser_id });
     try {
+      const pdf = await reportPdf({ ...range, advertiser: schedule.advertiser_id }, now);
       await send({
+        attachments: [{ filename: pdf.filename, contentType: 'application/pdf', content: pdf.bytes.toString('base64') }],
         to: JSON.parse(schedule.recipients),
         subject: `${schedule.network} advertising report: ${schedule.name}, ${range.from} to ${range.to}`,
         text: [

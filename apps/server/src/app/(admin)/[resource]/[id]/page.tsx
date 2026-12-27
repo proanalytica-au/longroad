@@ -50,14 +50,14 @@ export default async function Edit({ params, searchParams }: { params: Promise<{
       {record && resource === 'campaigns' && <CampaignExtras campaign={record} />}
       {record && resource === 'advertisers' && <AdvertiserExtras advertiser={record} />}
       {record && (
-        <p style={{ marginTop: 32 }}>
+        <div style={{ marginTop: 32 }}>
           <ConfirmButton
             action={deleteRecord.bind(null, resource, record.id)}
             message={`Delete this ${definition.singular} and everything under it? Recorded statistics are kept.`}
           >
             Delete {definition.singular}
           </ConfirmButton>
-        </p>
+        </div>
       )}
     </>
   );

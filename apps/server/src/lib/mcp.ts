@@ -62,7 +62,7 @@ export function handleMcp(message: any, role: 'admin' | 'viewer'): object | null
     return reply({
       protocolVersion: params?.protocolVersion ?? '2025-06-18',
       capabilities: { tools: {} },
-      serverInfo: { name: 'longroad', version: '0.1.0' },
+      serverInfo: { name: 'longroad', version: '0.2.0' },
     });
   }
   if (method === 'ping') return reply({});

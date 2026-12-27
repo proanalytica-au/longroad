@@ -18,6 +18,7 @@ services:
       SMTP_URL: ${SMTP_URL:-}
       SMTP_FROM: ${SMTP_FROM:-}
       LONGROAD_REPORT_WEBHOOK: ${LONGROAD_REPORT_WEBHOOK:-}
+      CLOUDFLARE_API_TOKEN: ${CLOUDFLARE_API_TOKEN:-}
     volumes:
       - longroad-data:/data
     security_opt:

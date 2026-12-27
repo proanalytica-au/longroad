@@ -5,6 +5,9 @@ const config: NextConfig = {
   output: 'standalone',
   outputFileTracingRoot: fileURLToPath(new URL('../../', import.meta.url)),
   poweredByHeader: false,
+  // Both load files of their own at run time, so they stay ordinary node_modules.
+  serverExternalPackages: ['pdfkit', '@jsquash/webp'],
+  outputFileTracingIncludes: { '/**': ['../../node_modules/@jsquash/webp/codec/dec/webp_dec.wasm'] },
   experimental: { serverActions: { bodySizeLimit: '10mb' } },
   async headers() {
     return [

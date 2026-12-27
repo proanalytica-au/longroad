@@ -61,6 +61,7 @@ export async function AdExtras({ ad }: { ad: Row }) {
       ) : <p className="muted">Set the network’s website to get a live preview link.</p>}
       <p className="muted">Preview links last 30 days and are never counted.</p>
       <h2>Last 30 days</h2>
+      <p><a href={`/reports/pdf?ad=${ad.id}`}>Download PDF report</a></p>
       <Stats totals={totals({ ...range, ad: ad.id })} />
     </>
   );
@@ -119,6 +120,7 @@ export async function CampaignExtras({ campaign }: { campaign: Row }) {
       </div>
       <form action={duplicateCampaign.bind(null, campaign.id)}><button className="secondary">Clone campaign</button></form>
       <h2>Delivery</h2>
+      <p><a href={`/reports/pdf?campaign=${campaign.id}`}>Download PDF report (last 30 days)</a></p>
       <Stats totals={totals(range)} />
       <DailyChart rows={daily(range)} title="Views per day" />
     </>
@@ -131,6 +133,7 @@ export async function AdvertiserExtras({ advertiser }: { advertiser: Row }) {
     <>
       <h2>Client report</h2>
       <p>Anyone with this link can see this advertiser’s results: <a href={link} target="_blank" rel="noreferrer">{link}</a></p>
+      <p><a href={`/reports/pdf?advertiser=${advertiser.id}`}>Download PDF report (last 30 days)</a></p>
       <ConfirmButton action={resetReportLink.bind(null, advertiser.id)} message="Replace the link? The old one will stop working.">Replace link</ConfirmButton>
       {(['campaigns', 'advertisements', 'report_schedules'] as const).map((resource) => (
         <section key={resource}>

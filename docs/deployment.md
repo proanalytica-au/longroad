@@ -45,7 +45,8 @@ Readers never need the ads hostname when your site uses the proxy route. It is f
 | `LONGROAD_DATA_DIR` | Database and uploads (`/data` in the image) |
 | `LONGROAD_RATE_LIMIT` | Requests per minute per address for ad endpoints (default 3000) |
 | `SMTP_URL`, `SMTP_FROM` | Email scheduled reports |
-| `LONGROAD_REPORT_WEBHOOK` | Or POST them as `{ to, subject, text }` |
+| `LONGROAD_REPORT_WEBHOOK` | Or POST them as `{ to, subject, text, attachments }`, the PDF in base64 |
+| `CLOUDFLARE_API_TOKEN` | Read-only analytics token for [site traffic](reports.md) |
 
 ## Geotargeting
 

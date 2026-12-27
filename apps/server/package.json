@@ -1,6 +1,6 @@
 {
   "name": "@longroad/server",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -10,14 +10,21 @@
     "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
-    "@longroad/core": "0.1.0",
+    "@jsquash/webp": "^1.5.0",
+    "@longroad/core": "0.2.0",
     "next": "^16.0.0",
     "nodemailer": "^11.0.0",
+    "omggif": "^1.0.10",
+    "pdfkit": "^0.21.0",
+    "pngjs": "^7.0.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
     "@types/nodemailer": "^8.0.0",
+    "@types/omggif": "^1.0.5",
+    "@types/pdfkit": "^0.17.7",
+    "@types/pngjs": "^6.0.5",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0"
   }

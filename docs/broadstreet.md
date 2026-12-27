@@ -16,7 +16,7 @@ Based on Broadstreet's public help centre and tag script, December 2026. ✅ cov
 | Device, day, keyword, negative keyword targeting | ✅ | |
 | Geotargeting, including radius | ◐ | Needs CDN location headers |
 | Views, hovers, clicks, custom events | ✅ | Plus viewability |
-| Publisher and advertiser reports, CSV, shareable link, scheduled email | ✅ | PDF via the browser's print |
+| Publisher and advertiser reports, CSV, PDF, shareable link, scheduled email | ✅ | [PDFs](reports.md) per ad, campaign or advertiser |
 | Newsletter static zones with seed, RSS | ✅ | Click always matches the image shown |
 | Ad preview link, live page preview, zone audit mode | ✅ | Preview links are signed and expire |
 | API and MCP | ✅ | Not wire-compatible with Broadstreet's |

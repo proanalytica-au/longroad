@@ -123,6 +123,15 @@ export function dateRange(days: number, timezone?: string, now = Date.now()) {
   return { from, to };
 }
 
+const DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+/** A requested period, falling back to the last 30 days for anything missing or malformed. */
+export function period(from: unknown, to: unknown, timezone?: string) {
+  const range = dateRange(30, timezone);
+  const valid = (value: unknown, fallback: string) => (DATE.test(String(value)) && !Number.isNaN(Date.parse(String(value))) ? String(value) : fallback);
+  return { from: valid(from, range.from), to: valid(to, range.to) };
+}
+
 /** One row per day including quiet ones, so a chart's time axis is honest. */
 export function daily(filter: Filter): ReportRow[] {
   const rows = report(filter, 'day');

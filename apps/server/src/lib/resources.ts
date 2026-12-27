@@ -70,6 +70,10 @@ export const RESOURCES: Record<ResourceName, Resource> = {
       { name: 'timezone', label: 'Time zone', type: 'text', required: true, default: 'UTC', help: 'IANA name, such as Australia/Sydney. Flights, day targeting and reports use it.' },
       { name: 'site_url', label: 'Website', type: 'url', help: 'Used to build live preview links.' },
       { name: 'public_url', label: 'Ad server address', type: 'url', help: 'Such as https://ads.example.com. Used in report, preview and newsletter links.' },
+      { name: 'cloudflare_zone_id', label: 'Cloudflare zone ID', type: 'text', help: 'Reads site traffic for this website. Needs CLOUDFLARE_API_TOKEN on the server.' },
+      { name: 'cloudflare_account_id', label: 'Cloudflare account ID', type: 'text', help: 'With a Web Analytics site tag, real-browser page views are used instead of zone traffic.' },
+      { name: 'cloudflare_site_tag', label: 'Web Analytics site tag', type: 'text' },
+      { name: 'share_traffic', label: 'Show site traffic in advertiser reports', type: 'boolean', default: false },
     ],
   },
   zones: {

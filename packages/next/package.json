@@ -1,6 +1,6 @@
 {
   "name": "@longroad/next",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Next.js components for the Longroad ad server: batched zones, rotation, tracking and a first-party proxy.",
   "license": "MIT",
   "type": "module",

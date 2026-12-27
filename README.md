@@ -23,10 +23,15 @@
 - **Fair rotation.** Weighted share of voice, sponsorship and remnant tiers, even pacing, caps, roadblocks, and no duplicate ads on a page.
 - **Targeting.** Flight dates, weekdays and hours, device, keywords, geography, custom key/values, frequency caps.
 - **Honest numbers.** Views count when an ad renders, viewability follows the IAB/MRC rule, bots and previews are excluded.
-- **Client reporting.** A private link per advertiser, CSV export, print to PDF, and weekly or monthly emails.
+- **Client reporting.** PDF reports per advertisement, campaign or advertiser, a private link per advertiser, CSV, and weekly or monthly emails.
+- **Audience figures.** Optionally read your site's page views and visits from Cloudflare.
 - **Newsletters.** Image-and-link zones that work in any email client, plus RSS merge.
 - **First-party and cookie-free.** Ads load through your own domain. No cross-site tracking.
 - **Automatable.** A REST API and an [MCP](https://modelcontextprotocol.io) endpoint for AI assistants.
+
+## Set it up with an AI agent
+
+Paste [`prompt.md`](prompt.md) into a coding agent opened on your website's repository.
 
 ## Quick start
 
@@ -63,7 +68,7 @@ docker run -d --name longroad -p 4400:4400 -v longroad-data:/data \
 Install the package from the [latest release](https://github.com/proanalytica-au/longroad/releases):
 
 ```bash
-npm install https://github.com/proanalytica-au/longroad/releases/download/v0.1.0/longroad-next-0.1.0.tgz
+npm install https://github.com/proanalytica-au/longroad/releases/download/v0.2.0/longroad-next-0.2.0.tgz
 ```
 
 **1. Proxy ads through your own domain** (App Router):
@@ -132,6 +137,7 @@ Add `?longroad_audit=1` to any page to outline its zones.
 | [Delivery rules](docs/delivery.md) | How an ad is chosen, pacing, what gets counted |
 | [Deployment](docs/deployment.md) | Docker, reverse proxies, environment variables, backups |
 | [API and MCP](docs/api.md) | REST endpoints, tokens, assistants |
+| [Reports](docs/reports.md) | PDF reports and Cloudflare analytics |
 | [Coming from Broadstreet](docs/broadstreet.md) | Feature comparison and the importer |
 
 ## Project layout
